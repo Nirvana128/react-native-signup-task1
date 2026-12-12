@@ -4,6 +4,8 @@ export const COLORS = {
   inputBg: "#E2E6EA",
   placeholder: "#7A828A",
   textDark: "#1F2937",
+  textMuted: "#6B7280", 
+  border: "#E5E7EB",    
   white: "#FFFFFF",
   error: "#DC2626",
   errorBg: "#FEF2F2",

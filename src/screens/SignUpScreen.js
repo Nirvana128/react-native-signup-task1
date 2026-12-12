@@ -14,7 +14,7 @@ import GradientButton from "../components/GradientButton";
 import { COLORS } from "../constants/theme";
 import { isValidEmail, validateSignUpForm } from "../utils/validation";
 
-export default function SignUpScreen() {
+export default function SignUpScreen({ onSuccess }) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [repeatPassword, setRepeatPassword] = useState("");
@@ -60,10 +60,9 @@ export default function SignUpScreen() {
     setErrors(result.errors);
 
     if (result.isValid) {
-      Alert.alert(
-        "Account Created",
-        `Welcome! Your account (${email.trim()}) has been registered successfully.`
-      );
+      if (onSuccess) {
+        onSuccess(email.trim());
+      }
     }
   };
 
@@ -121,6 +120,12 @@ export default function SignUpScreen() {
           <TouchableOpacity onPress={handleOpenAgreement}>
             <Text style={styles.agreementText}>
               Read User License Agreement
+            </Text>
+          </TouchableOpacity>
+
+          <TouchableOpacity onPress={() => onSuccess && onSuccess("")}>
+            <Text style={[styles.agreementText, { marginTop: 10 }]}>
+              Fetch GitHub API User (Axios) →
             </Text>
           </TouchableOpacity>
         </View>
